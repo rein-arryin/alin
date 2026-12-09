@@ -263,6 +263,43 @@ def terapkan_gaya_kustom():
             border-color: #FECACA !important;
             background-color: #FFFFFF;
         }
+        @media (max-width: 768px) {
+            .block-container {
+                padding-top: 3.2rem;
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+            }
+            /* Pertahankan baris nested (Titik | X | Y | Hapus, slider+input, tombol aksi) tetap sejajar di mobile */
+            div[data-testid="stColumn"] div[data-testid="stHorizontalBlock"],
+            div[data-testid="column"] div[data-testid="stHorizontalBlock"] {
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                gap: 0.35rem !important;
+                align-items: center !important;
+            }
+            div[data-testid="stColumn"] div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"],
+            div[data-testid="column"] div[data-testid="stHorizontalBlock"] > div[data-testid="column"] {
+                min-width: 0 !important;
+                width: auto !important;
+                max-width: none !important;
+                flex-shrink: 1 !important;
+            }
+            div[data-testid="stColumn"] div[data-testid="stNumberInput"] div[data-baseweb="input"],
+            div[data-testid="column"] div[data-testid="stNumberInput"] div[data-baseweb="input"] {
+                min-width: 0 !important;
+            }
+            /* Sembunyikan tombol +/- bawaan number_input di layar kecil agar kolom X & Y tetap lega */
+            div[data-testid="stColumn"] div[data-testid="stNumberInput"] button,
+            div[data-testid="column"] div[data-testid="stNumberInput"] button {
+                display: none !important;
+            }
+            div[data-testid="stColumn"] div[data-testid="stButton"] button,
+            div[data-testid="column"] div[data-testid="stButton"] button {
+                padding: 0.32rem 0.3rem !important;
+                font-size: 0.76rem !important;
+                min-height: 2.2rem !important;
+            }
+        }
         </style>
         """,
         unsafe_allow_html=True,
@@ -405,7 +442,7 @@ with col_kontrol:
         st.caption("Ubah X & Y (bilangan bulat) agar titik langsung tampil di grafik, atau tambah titik baru.")
 
         if st.session_state.titik:
-            h_lbl, h_x, h_y, h_del = st.columns([0.7, 1.9, 1.9, 0.65])
+            h_lbl, h_x, h_y, h_del = st.columns([0.65, 1.9, 1.9, 0.75])
             h_lbl.caption("Titik")
             h_x.caption("X")
             h_y.caption("Y")
@@ -420,7 +457,7 @@ with col_kontrol:
             if ky not in st.session_state:
                 st.session_state[ky] = int(pt["y"])
 
-            c_lbl, c_x, c_y, c_del = st.columns([0.7, 1.9, 1.9, 0.65], vertical_alignment="center")
+            c_lbl, c_x, c_y, c_del = st.columns([0.65, 1.9, 1.9, 0.75], vertical_alignment="center")
             c_lbl.markdown(f'<span class="point-badge">{lbl}</span>', unsafe_allow_html=True)
             x_val = c_x.number_input(
                 f"X {lbl}",
@@ -442,6 +479,7 @@ with col_kontrol:
                 "✕",
                 key=f"hapus_{pt['id']}",
                 help=f"Hapus titik {lbl}",
+                use_container_width=True,
                 on_click=hapus_titik,
                 args=(pt["id"],),
             )

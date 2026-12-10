@@ -16,29 +16,15 @@ Translasi adalah transformasi yang memindahkan setiap titik berdasarkan suatu ve
 
 Rumus yang digunakan:
 
-\[
-\begin{bmatrix}
-x'\\
-y'
-\end{bmatrix}
-=
-\begin{bmatrix}
-x\\
-y
-\end{bmatrix}
-+
-\begin{bmatrix}
-a\\
-b
-\end{bmatrix}
-\]
+**x' = x + a**
+
+**y' = y + b**
 
 Keterangan:
-
-1. \(x,y\) merupakan koordinat titik awal.
-2. \(a\) merupakan perpindahan pada sumbu X.
-3. \(b\) merupakan perpindahan pada sumbu Y.
-4. \(x',y'\) merupakan koordinat titik setelah translasi.
+1. (x, y) merupakan koordinat titik awal.
+2. a merupakan perpindahan pada sumbu X.
+3. b merupakan perpindahan pada sumbu Y.
+4. (x', y') merupakan koordinat titik setelah translasi.
 
 ### B. Dilatasi
 
@@ -46,32 +32,15 @@ Dilatasi adalah transformasi yang mengubah ukuran objek berdasarkan faktor skala
 
 Rumus yang digunakan:
 
-\[
-\begin{bmatrix}
-x'\\
-y'
-\end{bmatrix}
-=
-k
-\begin{bmatrix}
-x\\
-y
-\end{bmatrix}
-\]
+**x' = k × x**
+
+**y' = k × y**
 
 Keterangan:
+1. (x, y) merupakan koordinat titik awal.
+2. k merupakan faktor skala.
+3. (x', y') merupakan koordinat titik setelah dilatasi.
 
-1. \(x,y\) merupakan koordinat titik awal.
-2. \(k\) merupakan faktor skala.
-3. \(x',y'\) merupakan koordinat titik setelah dilatasi.
-
-Pengaruh faktor skala terhadap objek:
-
-1. Jika \(k > 1\), objek diperbesar.
-2. Jika \(0 < k < 1\), objek diperkecil.
-3. Jika \(k = 1\), objek tidak mengalami perubahan.
-4. Jika \(k = 0\), seluruh titik berada di pusat O(0,0).
-5. Jika \(k < 0\), objek mengalami perubahan ukuran dan berada pada arah berlawanan terhadap pusat dilatasi.
 
 ## 2. Teknologi yang Digunakan
 
